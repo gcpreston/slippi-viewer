@@ -1,10 +1,20 @@
-import { createMemo, For, Show } from "solid-js";
+import { createMemo, For, Show, useContext } from "solid-js";
 import { characterNameByExternalId } from "~/common/ids";
 import { RenderData } from "~/common/types";
+import { RenderOptions, RenderOptionsContext } from "~/state/renderOptions";
 import { access } from "~/state/accessor";
 import { getPlayerOnFrame, getStartOfAction } from "~/viewer/viewerUtil";
 
+function fill(data: RenderData, options: RenderOptions): string {
+  const state = data.playerState.hurtboxCollisionState;
+  if (state === "invulnerable" && options.showInvincibility) return options.invincibilityColor;
+  if (state === "intangible" && options.showIntangibility) return options.intangibilityColor;
+  return data.innerColor;
+}
+
 export function Players() {
+  const options = useContext(RenderOptionsContext);
+
   return (
     <>
       <For each={access("renderDatas")}>
@@ -13,7 +23,7 @@ export function Players() {
             <path
               transform={renderData.transforms.join(" ")}
               d={renderData.path}
-              fill={renderData.innerColor}
+              fill={fill(renderData, options)}
               stroke-width={2}
               stroke={renderData.outerColor}
             />
