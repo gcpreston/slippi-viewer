@@ -36,3 +36,28 @@ viewer.spectate("wss://spectatormode.tv/viewer_socket/websocket?stream_id=<strea
 ```
 
 The spectate example points to the websocket URL where a stream can be found on SpectatorMode, to give a concrete example.
+
+## Render options
+
+Call `setRenderOptions` on the viewer before or after loading a replay.
+Invincibility and intangibility use the recorded hurtbox state and are
+independently disabled by default. The example enables both with their
+default colors.
+
+```js
+const viewer = document.querySelector("slippi-viewer");
+viewer.setRenderOptions({
+  showInvincibility: true,
+  invincibilityColor: "#00cbe6",
+  showIntangibility: true,
+  intangibilityColor: "#91f6e1",
+});
+
+// Recolor just the intangible fighter fill, even while paused.
+viewer.setRenderOptions({ intangibilityColor: "lightgreen" });
+```
+
+Updates preserve omitted options. Settings belong to the element and survive
+replay changes. Setting a color alone does not enable the corresponding fill.
+Invalid CSS colors throw a TypeError. Vulnerable frames and replays without
+hurtbox state data retain the usual fighter colors.
